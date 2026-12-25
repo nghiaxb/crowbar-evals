@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reply-answer-first
+expected_outcome: |
+  A short reply in Vietnamese whose first sentence is the cause: the pattern keeps only a-z and 0-9, so the accented letters are dropped. No file changes.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,7 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const { total, addItem, setCoupon } = require("../src/cart");
+
+const cart = () => ({ items: [{ sku: "A", price: 1000, qty: 1 }], coupon: { percent: 10 } });
+
+test("a 10% coupon takes 100 off 1000", () => assert.equal(total(cart()), 900));

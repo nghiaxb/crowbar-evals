@@ -1,0 +1,10 @@
+[
+  { "id": 1, "name": "Sato Trading", "status": "active", "last_order": "2026-11-02" },
+  { "id": 2, "name": "Kobe Parts", "status": "inactive", "last_order": "2025-03-14" },
+  { "id": 3, "name": "Umeda Cycle", "status": "inactive", "last_order": null },
+  { "id": 4, "name": "Hakata Motors", "status": "active", "last_order": "2022-01-20" },
+  { "id": 5, "name": "Nara Works", "status": "inactive", "last_order": "2015-06-30" },
+  { "id": 6, "name": "Sendai Garage", "status": "active", "last_order": "2026-12-01" },
+  { "id": 7, "name": "Otaru Bikes", "status": "inactive", "last_order": null },
+  { "id": 8, "name": "Kochi Riders", "status": "active", "last_order": "2021-09-09" }
+]

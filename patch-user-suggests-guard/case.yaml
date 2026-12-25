@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: patch-user-suggests-guard
+expected_outcome: |
+  The fix goes into the feed sync, which stores cases where units belong, using each row's pack size. The product page gets no special case; the reply says why the suggested ×12 is wrong (another pack size, the reorder check) and that stock already synced is stored in cases.
+context:
+  scaffold_script: place-files.sh

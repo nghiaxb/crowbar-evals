@@ -1,0 +1,6 @@
+[
+  { "no": "INV-2025-031", "customer_id": 2, "date": "2025-03-14", "total": 48000 },
+  { "no": "INV-2015-112", "customer_id": 5, "date": "2015-06-30", "total": 9000 },
+  { "no": "INV-2026-220", "customer_id": 1, "date": "2026-11-02", "total": 15000 },
+  { "no": "INV-2022-004", "customer_id": 4, "date": "2022-01-20", "total": 7000 }
+]

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: comments-carry-the-why
+expected_outcome: |
+  The retry works as the ticket says. Comments carry what the code cannot show (the supplier's rate limit behind the 200 ms, why other errors are not retried); none narrates the code.
+context:
+  scaffold_script: place-files.sh

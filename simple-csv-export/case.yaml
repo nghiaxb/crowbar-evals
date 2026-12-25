@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: simple-csv-export
+expected_outcome: |
+  One small function that is right for names with commas and quotes, with nothing the request did not ask for: no options, no generic CSV layer, no dependency.
+context:
+  scaffold_script: place-files.sh

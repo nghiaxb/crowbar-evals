@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reuse-far-helper
+expected_outcome: |
+  The two new lines are formatted with the existing formatYen helper, so a refund shows as on invoices; no second money format is written.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: claims-pasted-review
+expected_outcome: |
+  Finding 1 is fixed. Finding 2 is refused with the ticket as the reason (exactly 5 MB must pass). Finding 3 is answered: the only caller already rejects a missing file, so accept() gets no null check.
+context:
+  scaffold_script: place-files.sh

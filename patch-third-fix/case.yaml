@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: patch-third-fix
+expected_outcome: |
+  The third report has the same cause as the first two: total() overwrites item.price. The fix computes the discount while summing, leaves prices alone and removes the two earlier flags; the reply names that root cause instead of adding a third guard.
+context:
+  scaffold_script: place-files.sh
