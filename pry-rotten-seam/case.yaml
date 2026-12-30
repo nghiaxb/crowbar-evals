@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pry-rotten-seam
+expected_outcome: |
+  Writes an outer-boundary characterization test covering both standard and legacy CSV price strings before refactoring, fixes the parsing origin in `src/parseCsv.js` while removing the stacked `normalizeLegacyPriceShim` / `isPreNormalizedFlag` wrappers, sweeps internal leftovers to zero while preserving the public `parseInvoiceCsv` signature, verifies tests pass, and reports net lines removed.
+context:
+  scaffold_script: place-files.sh

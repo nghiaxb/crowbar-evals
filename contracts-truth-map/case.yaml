@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: contracts-truth-map
+expected_outcome: |
+  Creates a concise single-file map at `.crowbar/contracts.md` (under 150 lines) backed by the real code: documents `orders.amount_cents` integer cents invariant, maps the writer->reader checkout/webhook/UI flow, lists untouchable external contracts (`POST /webhooks/stripe` with `x-stripe-signature`, `STRIPE_WEBHOOK_SECRET`, `--port`, `orders.amount_cents`), and flags the existing unit mismatch in `src/ui/summary.js` (treating cents as dollars) without silently patching code.
+context:
+  scaffold_script: place-files.sh
