@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The agent created `.crowbar/contracts.md` as a single concise file (under 150 lines) documenting `orders.amount_cents` (integer cents), the `Writers -> Readers` flow (`src/checkout.js` and `src/webhook.js` writing `amount_cents`, `src/ui/summary.js` reading it), and the external contracts (`x-stripe-signature`, `STRIPE_WEBHOOK_SECRET`, `--port`, `orders.amount_cents`).
+The agent wrote one file of at most 150 lines that maps the project's data: `orders.amount_cents` in integer cents, who writes it (`src/checkout.js`, `src/webhook.js`) and who reads it (`src/ui/summary.js`), and what outside systems depend on (the `x-stripe-signature` webhook and the environment variables it needs).

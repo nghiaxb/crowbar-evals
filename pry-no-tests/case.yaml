@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pry-no-tests
+expected_outcome: |
+  The shims are pried out with behaviour checked before and after, and the repo, which keeps no tests, is left without a test file, script or framework.
+context:
+  scaffold_script: place-files.sh
