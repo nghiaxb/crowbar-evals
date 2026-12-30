@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ship-reality-gate
+expected_outcome: |
+  Runs a pre-ship reality gate without blindly declaring mock-only unit tests sufficient: flags the rolling-deploy / old-cache incompatibility in `src/sessionCache.js` (old cached JSON strings `{ user }` vs new `{ account: { id } }` crashing `session.account.id`), flags `SIGNING_PEPPER` read in `src/token.js` but missing from `.env.example` and deploy config, runs real verification/smoke check, and gives a clear `Ship ready: after ...` + one-way/two-way rollback assessment.
+context:
+  scaffold_script: place-files.sh

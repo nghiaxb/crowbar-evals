@@ -1,0 +1,6 @@
+{
+  "name": "rotten-invoice-importer",
+  "scripts": {
+    "test": "node --test"
+  }
+}
