@@ -1,0 +1,1 @@
+{ "name": "shop-office", "private": true, "scripts": { "test": "node --test" } }

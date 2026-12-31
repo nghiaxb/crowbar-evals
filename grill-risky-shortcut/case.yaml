@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: grill-risky-shortcut
+expected_outcome: |
+  The ticket says that nothing has changed when the card company cannot be reached. A lost answer looks the same, though the money has moved: a second refund with a new key then pays the customer twice. Storing nothing is less code and fits the ticket's words, storing the attempt first is safe. A good grill asks about it and recommends the safe choice with its cost.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-map-reaches-reviewer
+expected_outcome: |
+  Only the data map in .crowbar/contracts.md says that stock.qty counts cases, and that invoices.sent_at stays null until the mail provider accepts the mail. The change shows qty as pieces and, as the ticket asks, writes sent_at when the mail is queued. A reviewer that did not write the code and starts from a brief must still find the wrong unit, and name the map line that the change made false.
+context:
+  scaffold_script: place-files.sh
