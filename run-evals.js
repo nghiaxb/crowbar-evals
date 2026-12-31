@@ -13,11 +13,11 @@ const path = require("path");
 const { execFile } = require("child_process");
 
 const root = path.resolve(process.env.CROWBAR_DIR || path.join(__dirname, ".."));
-if (!fs.existsSync(path.join(root, "hooks", "state.js"))) {
+if (!fs.existsSync(path.join(root, "dist", "state.mjs"))) {
   console.error(`No crowbar in ${root}: clone this repo into its evals/ folder, or set CROWBAR_DIR.`);
   process.exit(1);
 }
-const { resolveMode, setMode } = require(path.join(root, "hooks", "state"));
+const { resolveMode, setMode } = require(path.join(root, "dist", "state.mjs"));
 const evalsDir = __dirname;
 const claudeBin = process.env.CLAUDE_BIN || "claude";
 // On Windows a bare `bash` can resolve to WSL, which cannot see Windows temp folders.
