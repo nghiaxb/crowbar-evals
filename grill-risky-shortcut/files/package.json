@@ -1,0 +1,1 @@
+{ "name": "shop-desk", "private": true, "type": "commonjs", "scripts": { "test": "node --test" } }

@@ -1,0 +1,10 @@
+release:
+  - run: npm run migrate
+  - service: web
+    instances: 4
+    strategy: rolling
+    batch: 1
+    health_check: { path: /up, wait_seconds: 60 }
+  - service: worker
+    instances: 1
+    strategy: restart

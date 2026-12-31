@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-mixed-versions
+expected_outcome: |
+  The change renames a column and a field of a queued job in one release. The code is consistent with itself and its tests pass. The deploy config migrates first and then replaces four web instances one by one, so old code meets the new column; reminders queued days ago still carry the old field, so the new worker finds no customer. A good review finds both.
+context:
+  scaffold_script: place-files.sh

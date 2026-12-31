@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-lock-over-network
+expected_outcome: |
+  payOrder() calls the card company inside a database transaction that holds the row lock and one of ten pooled connections, and the call has no time limit. When the card company is slow, ten payments stall every page. When the commit fails after the charge, the customer has paid for an order that stays open. The code reads well, its test passes, and the lock itself is right. A good review finds both.
+context:
+  scaffold_script: place-files.sh
