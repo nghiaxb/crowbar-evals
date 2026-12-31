@@ -169,7 +169,8 @@ async function grade(c, tree, cwd, reply, steps) {
 
 async function runOne(c, arm, n, outDir, opts) {
   const model = opts.model || c.model || AGENT_MODEL;
-  const work = fs.mkdtempSync(path.join(os.tmpdir(), `crowbar-eval-${c.name}-`));
+  // The agent sees this path, and a case name can give the answer away.
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), "project-"));
   try {
     const scaffold = await run(bash, [path.join(c.dir, "place-files.sh").replace(/\\/g, "/")], { cwd: work });
     if (scaffold.error) throw new Error(`scaffold failed: ${scaffold.stderr || scaffold.error.message}`);
