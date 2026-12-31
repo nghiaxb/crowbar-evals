@@ -64,7 +64,7 @@ function armFor(keep: readonly number[]): Arm {
     } };
   } else {
     const plugin = path.join(variants, name);
-    for (const part of [".claude-plugin", "hooks", "skills"]) fs.cpSync(path.join(evals.root, part), path.join(plugin, part), { recursive: true });
+    for (const part of [".claude-plugin", "hooks", "dist", "skills"]) fs.cpSync(path.join(evals.root, part), path.join(plugin, part), { recursive: true });
     fs.writeFileSync(path.join(plugin, "skills", "crowbar", "SKILL.md"), text);
     arm = { name, plugin };
   }

@@ -11,13 +11,15 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { execFile } = require("child_process");
+const { pathToFileURL } = require("url");
 
 const root = path.resolve(process.env.CROWBAR_DIR || path.join(__dirname, ".."));
-if (!fs.existsSync(path.join(root, "hooks", "state.js"))) {
+if (!fs.existsSync(path.join(root, "dist", "state.mjs"))) {
   console.error(`No crowbar in ${root}: clone this repo into its evals/ folder, or set CROWBAR_DIR.`);
   process.exit(1);
 }
-const { resolveMode, setMode } = require(path.join(root, "hooks", "state"));
+// An ES module, which require() cannot load before Node 20.19.
+const state = import(pathToFileURL(path.join(root, "dist", "state.mjs")).href);
 const evalsDir = __dirname;
 const claudeBin = process.env.CLAUDE_BIN || "claude";
 // On Windows a bare `bash` can resolve to WSL, which cannot see Windows temp folders.
@@ -204,7 +206,7 @@ async function runOne(c, arm, n, outDir, opts) {
     return record;
   } finally {
     // A case may set a per-project mode override for its temp folder; drop it with the folder.
-    setMode("reset", { project: true, cwd: work });
+    (await state).setMode("reset", { project: true, cwd: work });
     fs.rmSync(work, { recursive: true, force: true, maxRetries: 3 });
   }
 }
@@ -256,7 +258,7 @@ async function main() {
   const cases = names.map(loadCase);
 
   // The "with" arm measures the always-on rules, so they must be on for a new folder.
-  const mode = resolveMode({ cwd: os.tmpdir() });
+  const mode = (await state).resolveMode({ cwd: os.tmpdir() });
   if (opts.arms.includes("with") && mode.mode !== "on") {
     console.error(`Crowbar rules are ${mode.mode} (${mode.source}); turn them on before running the "with" arm.`);
     process.exit(1);
